@@ -43,7 +43,7 @@
         <h1 class="hero-title" aria-label="智能体、游戏与故事">
           <span class="hl"><span class="zh">智能体</span></span>
           <span class="hl hl-indent"><span class="zh">游戏</span></span>
-          <span class="hl"><span class="zh">与故事</span><small class="hero-side mono">詹姆斯库克大学新加坡校区 IT 本科生。<br>做 AI 智能体，做游戏，<br>也在用 AI 拍一部短片。</small></span>
+          <span class="hl"><span class="zh">与故事</span><small class="hero-side mono">詹姆斯库克大学新加坡校区 IT 本科生。<br>做 AI 应用和智能体，<br>课余做游戏，也用 AI 拍短片。</small></span>
         </h1>
         <div class="marquee" aria-hidden="true">
           <div class="marquee-track"><span>2027 年 1 月起可实习 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span><span>2027 年 1 月起可实习 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span><span>2027 年 1 月起可实习 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span></div>
@@ -55,12 +55,16 @@
     <section class="panel" id="about" data-theme="ink" data-dwell="0.7" aria-labelledby="about-title">
       <div class="panel-inner about">
         <p class="pre mono" id="about-title">(关于)</p>
-        <p class="statement" data-lines>我喜欢把难的东西做得像游戏一样好上手：一个把提问变成一堂课的 AI 导师，一款每件掉落都会改写构筑的 Roguelite。</p>
+        <div class="statement">
+          <p data-lines>目前主要关注 AI 应用、智能体和全栈开发。</p>
+          <p data-lines>我的毕业项目是 Primoria，一个 AI 学习平台，我负责其中 AI 导师的架构设计与核心功能开发。</p>
+          <p data-lines>课余时间，我也在独立制作游戏，并尝试 AI 辅助的影像创作。</p>
+        </div>
         <div class="about-row">
           <dl class="facts mono reveal">
             <div><dt>学业</dt><dd>詹姆斯库克大学新加坡校区 信息技术学士 · GPA 6.17 / 7 · JCU Merit Scholarship</dd></div>
             <div><dt>工具</dt><dd>Python · TypeScript · React / Next.js · LangGraph · PostgreSQL · Godot</dd></div>
-            <div><dt>下一步</dt><dd>2027 年 1 月中下旬起可全职实习 4 个月以上 — AI 应用与 Agent 开发、全栈与后端</dd></div>
+            <div><dt>下一步</dt><dd>找 2027 年 1 月中下旬开始的全职实习，4 个月以上，方向是 AI 应用、智能体、全栈或后端</dd></div>
           </dl>
           <a class="magnet round ember-btn" href="#primoria" data-goto="2"><span class="magnet-in">看作品 ↓</span></a>
         </div>
@@ -73,22 +77,25 @@
           <p class="pre mono"><span>01 / 03</span> AI 学习平台 — 本科毕业项目 — 2026</p>
           <h2 class="project-title" id="pri-title"><span class="hl"><span>Primoria</span></span></h2>
           <p class="badge mono reveal">★ HackaStone 2026 全球总决赛入围 · 阿姆斯特丹</p>
-          <p class="lead" data-lines>说出你想学什么，Primoria 帮你铺好学习路径。在这个团队毕业项目里，我设计了 AI 导师的架构，并实现了它的核心运行时。</p>
+          <p class="lead" data-lines>你提一个问题，Primoria 会找出它背后涉及的概念，跳过你已经会的，把剩下的做成课。这是我们团队的毕业项目，我负责 AI 导师的架构设计和核心功能开发。</p>
           <ol class="points reveal">
-            <li>LangGraph 导师按意图调用工具；耗时的课程生成放到后台任务执行，运行状态存在 PostgreSQL。</li>
-            <li>对上传的课件做 BM25 + pgvector 混合检索，回答时注明出自哪个文件、哪一页。</li>
-            <li>模型只为 49 个可复用教学组件填写经过校验的参数，而不是整课从头生成。</li>
+            <li>导师基于 LangGraph，按请求判断该用哪个工具。生成整门课这类耗时任务放到后台跑，运行状态存在 PostgreSQL。</li>
+            <li>上传的课件用 BM25 和 pgvector 一起检索，回答时能注明出自哪个文件、第几页。</li>
+            <li>课程由 49 个可复用的教学组件拼成。模型只填组件参数，校验通过才渲染。</li>
           </ol>
           <div class="project-foot reveal">
             <p class="stack mono">TypeScript · Next.js · LangGraph · PostgreSQL · pgvector</p>
             <a class="magnet pill" href="https://primoria.app/" target="_blank" rel="noopener"><span class="magnet-in">primoria.app ↗</span></a>
           </div>
         </div>
-        <div class="collage collage-pri" aria-label="Primoria 截图">
-          <figure class="c c1" data-from="-8 70 -6 1.15"><img src="../assets/img/pri-home.webp" alt="Primoria 首页：说出你想学什么" width="1600" height="1000"></figure>
-          <figure class="c c2" data-from="22 95 7 1.2"><img src="../assets/img/pri-lesson.webp" alt="Primoria 讲解自注意力机制的一课" width="960" height="540"></figure>
-          <figure class="c c3" data-from="-25 120 9 1.25"><img src="../assets/img/pri-wave.webp" alt="波的叠加交互组件" width="960" height="540"></figure>
-          <figure class="c c4" data-from="15 140 -10 1.2"><img src="../assets/img/pri-graph.webp" alt="连接线性代数与深度学习概念的知识图谱" width="960" height="540"></figure>
+        <div class="collage collage-reel">
+          <div class="reel">
+            <figure class="c reel-frame" data-from="6 60 -4 1.12">
+              <video class="loop" src="../assets/video/primoria-loop.mp4" poster="../assets/video/primoria-loop.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Primoria 宣传片片段：知识图谱、学习路径、课程、导师风格和薄弱点地图"></video>
+            </figure>
+            <p class="reel-cap mono">宣传片片段 · 静音</p>
+            <button class="magnet round ember-btn reel-play" type="button" data-film="../assets/video/primoria-film.mp4"><span class="magnet-in">播放宣传片 ▶<br>1:16</span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -96,39 +103,41 @@
     <section class="panel" id="game" data-theme="ember-dark" data-dwell="1.1" aria-labelledby="game-title">
       <div class="panel-inner project project-flip">
         <div class="project-copy">
-          <p class="pre mono"><span>02 / 03</span> 开发中的游戏 — Godot</p>
+          <p class="pre mono"><span>02 / 03</span> 独立开发中的游戏 — Godot</p>
           <h2 class="project-title zh-title" id="game-title"><span class="hl"><span class="zh">诸界余烬</span></span><span class="sub mono">Embers of the Realms</span></h2>
-          <p class="lead" data-lines>我正在用 Godot 开发的北欧神话动作 Roguelite：Hades 式的房间推进，神明祝福嵌进你的构筑，装备掉落改变打法。</p>
+          <p class="lead" data-lines>我一个人用 Godot 做的北欧神话动作 Roguelite。一间一间房打过去，向诸神拿祝福，再围绕捡到的装备搭配打法。</p>
           <ol class="points reveal">
-            <li>设计装备系统：词条、套装效果，以及每件掉落如何影响祝福选择和战斗平衡。</li>
-            <li>搭建单局循环：房间、经验与升级选择、神明祝福和融合技能。</li>
-            <li>美术方向：厚涂卡面、雪原神殿场景和风格化 3D 角色。</li>
+            <li>装备系统是我设计的：词条、套装效果，以及装备和神明祝福、战斗数值之间怎么互相影响。</li>
+            <li>单局流程也是我搭的：房间推进、升级、神明祝福和融合技能。</li>
+            <li>美术也由我把关：厚涂的神明卡面、雪原神殿场景，以及从设定图做成 3D、在 Blender 里绑骨的角色。</li>
           </ol>
-          <p class="stack mono reveal">Godot · GDScript · Blender · AI 辅助美术管线</p>
+          <p class="stack mono reveal">Godot · GDScript · Blender · AI 辅助美术</p>
         </div>
         <div class="collage collage-game" aria-label="诸界余烬截图">
-          <figure class="c g1" data-from="10 80 5 1.2"><img src="../assets/img/game-title.webp" alt="诸界余烬标题画面" width="1400" height="875"><figcaption class="mono">实机 · 标题画面</figcaption></figure>
-          <figure class="c g2" data-from="-20 110 -8 1.25"><img src="../assets/img/game-approach.webp" alt="剑士走向冰封的石砌庭院" width="1280" height="720"><figcaption class="mono">实机 · 冻石庭院</figcaption></figure>
-          <figure class="c g3" data-from="25 130 10 1.2"><img src="../assets/img/game-odin.webp" alt="奥丁卡面插画" width="933" height="1400"><figcaption class="mono">卡面 · 奥丁</figcaption></figure>
-          <figure class="c g4" data-from="-10 150 6 1.25"><img src="../assets/img/game-longhouse.webp" alt="雪中的长屋大门" width="1280" height="720"><figcaption class="mono">实机 · 长屋</figcaption></figure>
+          <figure class="c g1" data-from="10 80 5 1.2"><img src="../assets/img/game-courtyard.webp" alt="剑士走在积雪的石板路上，路旁有符文石和火盆" width="1049" height="590"><figcaption class="mono">实机 · 冻石庭院</figcaption></figure>
+          <figure class="c g3" data-from="25 120 10 1.2"><img src="../assets/img/game-thor.webp" alt="卡面：托尔高举雷锤，引下闪电" width="800" height="1200"><figcaption class="mono">卡面 · 托尔</figcaption></figure>
+          <figure class="c g4" data-from="30 140 -8 1.2"><img src="../assets/img/game-skadi.webp" alt="卡面：斯卡蒂在暴风雪中拉弓" width="800" height="1200"><figcaption class="mono">卡面 · 斯卡蒂</figcaption></figure>
+          <figure class="c g2" data-from="-20 110 -8 1.25"><img src="../assets/img/game-swordsman.webp" alt="3D 剑士站在燃烧的火盆旁" width="1049" height="590"><figcaption class="mono">实机 · 3D 剑士</figcaption></figure>
+          <figure class="c g5" data-from="-10 150 6 1.25"><img src="../assets/img/game-enemies.webp" alt="尸鬼和冰霜精魂的设定图" width="1600" height="900"><figcaption class="mono">设定 · 尸鬼与冰霜精魂</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="panel" id="film" data-theme="sepia" data-dwell="1" aria-labelledby="film-title">
+    <section class="panel" id="film" data-theme="sepia" data-dwell="1.5" aria-labelledby="film-title">
       <div class="panel-inner film">
         <div class="film-head">
           <p class="pre mono"><span>03 / 03</span> AI 短片 — 制作中</p>
           <h2 class="project-title zh-title" id="film-title"><span class="hl"><span class="zh">大淖记事</span></span><span class="sub mono">A Tale of Big Nur</span></h2>
         </div>
         <div class="film-strip">
-          <figure class="c f1"><img src="../assets/img/film-reeds.webp" alt="晨雾中的芦苇沙洲" width="1400" height="586"></figure>
-          <figure class="c f2"><img src="../assets/img/film-yard.webp" alt="院子里的姑娘和锡匠" width="1400" height="586"></figure>
-          <figure class="c f3"><img src="../assets/img/film-row.webp" alt="靠墙坐成一排的锡匠" width="1400" height="586"></figure>
+          <figure class="c"><img src="../assets/img/film-1-1.webp" alt="晨雾里，船夫撑篙经过芦苇沙洲" width="1400" height="586"></figure>
+          <figure class="c"><img src="../assets/img/film-3-1.webp" alt="黎明时分，一队挑夫挑着担子走在堤上" width="1400" height="586"></figure>
+          <figure class="c"><img src="../assets/img/film-13-4.webp" alt="巧云挑着扁担，鬓边插一朵红花" width="1400" height="586"></figure>
+          <figure class="c"><img src="../assets/img/film-6-5.webp" alt="夜里，年轻人潜在水下游" width="1400" height="586"></figure>
         </div>
         <div class="film-copy">
-          <p class="lead" data-lines>改编自汪曾祺 1981 年的同名小说，用图像和视频模型制作：写实的电影质感，克制的对白，以原文作旁白。</p>
-          <p class="stack mono reveal">改编 · 分镜 · 视觉定调 · 生成</p>
+          <p class="lead" data-lines>把汪曾祺 1981 年的同名小说改编成短片，用图像和视频模型来拍。画面走写实路线，对白很少，用原文做旁白。图为分镜首帧。</p>
+          <p class="stack mono reveal">改编 · 87 镜分镜 · 视觉定调 · 生成</p>
         </div>
       </div>
     </section>
@@ -138,9 +147,9 @@
         <p class="pre mono" id="more-title">(更多项目)</p>
         <ul class="rows" id="rows">
           <li class="row" data-preview="0"><span class="row-name">Lumina</span><span class="row-what">给自己做的背单词与雅思练习应用</span><span class="row-tag mono">Web · Android</span></li>
-          <li class="row" data-preview="1"><span class="row-name">Conser-vision</span><span class="row-what">野生动物图像分类，负责数据增强与模型集成</span><span class="row-tag mono">深度学习 · 2026</span></li>
-          <li class="row" data-preview="2"><span class="row-name zh">黄河流量建模</span><span class="row-what">用监测数据做流量建模，全国大学生数学建模竞赛省级三等奖</span><span class="row-tag mono">数学建模 · Python</span></li>
-          <li class="row" data-preview="3"><span class="row-name zh">本站</span><span class="row-what">裂屏滚动引擎，从零手写</span><span class="row-tag mono">HTML · CSS · JS</span></li>
+          <li class="row" data-preview="1"><span class="row-name">Conser-vision</span><span class="row-what">野生动物照片分类，我负责数据增强和模型集成</span><span class="row-tag mono">深度学习 · 2026</span></li>
+          <li class="row" data-preview="2"><span class="row-name zh">黄河流量建模</span><span class="row-what">用监测数据给黄河流量建模，数学建模国赛省级三等奖</span><span class="row-tag mono">数学建模 · Python</span></li>
+          <li class="row" data-preview="3"><span class="row-name zh">本站</span><span class="row-what">裂屏滚动效果是手写的，没用框架</span><span class="row-tag mono">HTML · CSS · JS</span></li>
         </ul>
       </div>
     </section>
@@ -162,8 +171,8 @@
           <div class="cv-col">
             <h3 class="mono">经历</h3>
             <ol>
-              <li><span class="cv-when mono">2027 →</span><b>寻找实习机会</b><span>2027 年 1 月中下旬到岗，全职至少 4 个月，可协商延长 · AI 应用与 Agent 开发、全栈与后端</span></li>
-              <li><span class="cv-when mono">2025.03 — 2025.07</span><b>东莞市宇航精密机械有限公司</b><span>数控加工实习生（CNC 编程）· 用 CAM 软件按零件图纸生成加工程序并导入机床</span></li>
+              <li><span class="cv-when mono">2026</span><b>Primoria 团队毕业项目</b><span>负责 AI 导师的架构设计和核心功能：工具调用、课件检索、课程生成</span></li>
+              <li><span class="cv-when mono">2025.03 — 2025.07</span><b>东莞市宇航精密机械有限公司</b><span>数控加工实习生（CNC 编程）· 用 CAM 软件按零件图纸编加工程序，导入机床</span></li>
             </ol>
           </div>
           <div class="cv-col">
@@ -208,6 +217,11 @@
     </section>
   </main>
   <div class="scroller" id="scroller" aria-hidden="true"></div>
+
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Primoria 宣传片" hidden>
+    <button class="player-close mono" type="button">关闭 ✕</button>
+    <video class="player-video" poster="../assets/video/primoria-film.jpg" width="1920" height="1080" controls playsinline preload="none"></video>
+  </div>
 
   <div class="preview" id="preview" aria-hidden="true">
     <div class="preview-box"><div class="preview-strip">

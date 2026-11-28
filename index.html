@@ -42,7 +42,7 @@
         <h1 class="hero-title" aria-label="Agents, games and stories">
           <span class="hl"><span>Agents,</span></span>
           <span class="hl hl-indent"><span>Games &amp;</span></span>
-          <span class="hl"><span>Stories</span><small class="hero-side mono">IT student at James Cook University, Singapore.<br>I build AI agents, make games,<br>and am making a short film with AI.</small></span>
+          <span class="hl"><span>Stories</span><small class="hero-side mono">IT student at James Cook University, Singapore.<br>I work on AI apps and agents,<br>and make games and films on the side.</small></span>
         </h1>
         <div class="marquee" aria-hidden="true">
           <div class="marquee-track"><span>Open to internships · Jan 2027 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span><span>Open to internships · Jan 2027 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span><span>Open to internships · Jan 2027 <em>—</em> Primoria <em>—</em> <span class="zh">诸界余烬</span> <em>—</em> <span class="zh">大淖记事</span> <em>—</em>&nbsp;</span></div>
@@ -54,12 +54,16 @@
     <section class="panel" id="about" data-theme="ink" data-dwell="0.7" aria-labelledby="about-title">
       <div class="panel-inner about">
         <p class="pre mono" id="about-title">(About)</p>
-        <p class="statement" data-lines>I build systems that make hard things feel playable — an AI tutor that turns a question into a lesson, and a roguelite where every drop rewrites your build.</p>
+        <div class="statement">
+          <p data-lines>Right now I'm focused on AI applications, agents and full-stack development.</p>
+          <p data-lines>My capstone project is Primoria, an AI learning platform. I designed the architecture of its AI tutor and built its core features.</p>
+          <p data-lines>Outside class, I'm making a game on my own and trying out AI-assisted filmmaking.</p>
+        </div>
         <div class="about-row">
           <dl class="facts mono reveal">
             <div><dt>Study</dt><dd>Bachelor of IT, James Cook University Singapore · GPA 6.17 / 7 · JCU Merit Scholarship</dd></div>
             <div><dt>Tools</dt><dd>Python · TypeScript · React / Next.js · LangGraph · PostgreSQL · Godot</dd></div>
-            <div><dt>Next</dt><dd>Open to a 4+ month full-time internship from mid–late January 2027 — AI applications, agent engineering, full-stack &amp; backend</dd></div>
+            <div><dt>Next</dt><dd>Looking for a full-time internship of 4+ months from mid–late January 2027: AI applications, agents, full-stack or backend</dd></div>
           </dl>
           <a class="magnet round ember-btn" href="#primoria" data-goto="2"><span class="magnet-in">See the work ↓</span></a>
         </div>
@@ -72,22 +76,25 @@
           <p class="pre mono"><span>01 / 03</span> AI learning platform — Capstone — 2026</p>
           <h2 class="project-title" id="pri-title"><span class="hl"><span>Primoria</span></span></h2>
           <p class="badge mono reveal">★ HackaStone 2026 Grand Finalist · Amsterdam</p>
-          <p class="lead" data-lines>Say what you want to learn and Primoria lays the path. In our team capstone I designed the AI tutor's architecture and built its core runtime.</p>
+          <p class="lead" data-lines>You ask a question, and Primoria works out the concepts behind it, skips the ones you already know and builds lessons for the rest. It was our team capstone. I designed the AI tutor and built its core features.</p>
           <ol class="points reveal">
-            <li>A LangGraph tutor routes intent to tools; long course generation runs as background jobs, with run state kept in PostgreSQL.</li>
-            <li>Hybrid retrieval over uploaded lectures — BM25 + pgvector — so answers quote the file and page.</li>
-            <li>The model fills validated parameters for 49 reusable teaching components instead of writing whole lessons.</li>
+            <li>The tutor runs on LangGraph and decides which tool each request needs. Long jobs, like generating a whole course, run in the background with their state saved in PostgreSQL.</li>
+            <li>Uploaded lectures are searched with BM25 and pgvector together, so answers can point to the file and page they came from.</li>
+            <li>Lessons are built from 49 reusable components. The model only fills in their parameters, which are checked before anything renders.</li>
           </ol>
           <div class="project-foot reveal">
             <p class="stack mono">TypeScript · Next.js · LangGraph · PostgreSQL · pgvector</p>
             <a class="magnet pill" href="https://primoria.app/" target="_blank" rel="noopener"><span class="magnet-in">primoria.app ↗</span></a>
           </div>
         </div>
-        <div class="collage collage-pri" aria-label="Primoria screenshots">
-          <figure class="c c1" data-from="-8 70 -6 1.15"><img src="assets/img/pri-home.webp" alt="Primoria home page: say what you want to learn" width="1600" height="1000"></figure>
-          <figure class="c c2" data-from="22 95 7 1.2"><img src="assets/img/pri-lesson.webp" alt="A Primoria lesson explaining self-attention" width="960" height="540"></figure>
-          <figure class="c c3" data-from="-25 120 9 1.25"><img src="assets/img/pri-wave.webp" alt="Interactive wave superposition component" width="960" height="540"></figure>
-          <figure class="c c4" data-from="15 140 -10 1.2"><img src="assets/img/pri-graph.webp" alt="Knowledge graph connecting linear algebra and deep learning concepts" width="960" height="540"></figure>
+        <div class="collage collage-reel">
+          <div class="reel">
+            <figure class="c reel-frame" data-from="6 60 -4 1.12">
+              <video class="loop" src="assets/video/primoria-loop.mp4" poster="assets/video/primoria-loop.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Excerpt from the Primoria promo film: knowledge graph, learning path, lessons, tutor styles and weak-spot map"></video>
+            </figure>
+            <p class="reel-cap mono">Promo film · excerpt, muted</p>
+            <button class="magnet round ember-btn reel-play" type="button" data-film="assets/video/primoria-film.mp4"><span class="magnet-in">Play film ▶<br>1:16</span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -95,39 +102,41 @@
     <section class="panel" id="game" data-theme="ember-dark" data-dwell="1.1" aria-labelledby="game-title">
       <div class="panel-inner project project-flip">
         <div class="project-copy">
-          <p class="pre mono"><span>02 / 03</span> Game in development — Godot</p>
+          <p class="pre mono"><span>02 / 03</span> Solo game, in development — Godot</p>
           <h2 class="project-title zh-title" id="game-title"><span class="hl"><span class="zh">诸界余烬</span></span><span class="sub mono">Embers of the Realms</span></h2>
-          <p class="lead" data-lines>A Norse-myth action roguelite I'm building in Godot: Hades-style rooms, gods whose boons slot into your build, and gear drops that change how you play.</p>
+          <p class="lead" data-lines>A Norse-myth action roguelite I'm making on my own in Godot. You fight room by room, take blessings from the gods and build around the gear you find.</p>
           <ol class="points reveal">
-            <li>Designed the gear system — affixes, set bonuses, and how each drop feeds back into boon choices and combat balance.</li>
-            <li>Built the run loop: rooms, XP and level-up picks, god boons and fusion skills.</li>
-            <li>Art direction across painted card art, snow-temple environments and stylised 3D characters.</li>
+            <li>I designed the gear system: affixes, set bonuses, and how gear plays off the gods' blessings and the combat numbers.</li>
+            <li>I built the run itself: rooms, levelling up, blessings and fusion skills.</li>
+            <li>I also handle the art: painted god cards, snowy temple levels, and 3D characters made from concept art and rigged in Blender.</li>
           </ol>
-          <p class="stack mono reveal">Godot · GDScript · Blender · AI-assisted art pipeline</p>
+          <p class="stack mono reveal">Godot · GDScript · Blender · AI-assisted art</p>
         </div>
         <div class="collage collage-game" aria-label="Embers of the Realms screenshots">
-          <figure class="c g1" data-from="10 80 5 1.2"><img src="assets/img/game-title.webp" alt="Title screen of Embers of the Realms" width="1400" height="875"><figcaption class="mono">In-game · title</figcaption></figure>
-          <figure class="c g2" data-from="-20 110 -8 1.25"><img src="assets/img/game-approach.webp" alt="Swordsman approaching a frozen stone courtyard" width="1280" height="720"><figcaption class="mono">In-game · Frozen courtyard</figcaption></figure>
-          <figure class="c g3" data-from="25 130 10 1.2"><img src="assets/img/game-odin.webp" alt="Odin card illustration" width="933" height="1400"><figcaption class="mono">Card art · Odin</figcaption></figure>
-          <figure class="c g4" data-from="-10 150 6 1.25"><img src="assets/img/game-longhouse.webp" alt="Longhouse gate in the snow" width="1280" height="720"><figcaption class="mono">In-game · Longhouse</figcaption></figure>
+          <figure class="c g1" data-from="10 80 5 1.2"><img src="assets/img/game-courtyard.webp" alt="The swordsman walking a snowy stone path past a runestone and a brazier" width="1049" height="590"><figcaption class="mono">In-game · Frozen courtyard</figcaption></figure>
+          <figure class="c g3" data-from="25 120 10 1.2"><img src="assets/img/game-thor.webp" alt="Card art: Thor raising his hammer into lightning" width="800" height="1200"><figcaption class="mono">Card art · Thor</figcaption></figure>
+          <figure class="c g4" data-from="30 140 -8 1.2"><img src="assets/img/game-skadi.webp" alt="Card art: Skadi drawing her bow in a snowstorm" width="800" height="1200"><figcaption class="mono">Card art · Skadi</figcaption></figure>
+          <figure class="c g2" data-from="-20 110 -8 1.25"><img src="assets/img/game-swordsman.webp" alt="The 3D swordsman next to a burning brazier" width="1049" height="590"><figcaption class="mono">In-game · 3D swordsman</figcaption></figure>
+          <figure class="c g5" data-from="-10 150 6 1.25"><img src="assets/img/game-enemies.webp" alt="Concept art of the draugr and the frost spirit" width="1600" height="900"><figcaption class="mono">Concept · Draugr &amp; frost spirit</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="panel" id="film" data-theme="sepia" data-dwell="1" aria-labelledby="film-title">
+    <section class="panel" id="film" data-theme="sepia" data-dwell="1.5" aria-labelledby="film-title">
       <div class="panel-inner film">
         <div class="film-head">
           <p class="pre mono"><span>03 / 03</span> AI short film — In production</p>
           <h2 class="project-title zh-title" id="film-title"><span class="hl"><span class="zh">大淖记事</span></span><span class="sub mono">A Tale of Big Nur</span></h2>
         </div>
         <div class="film-strip">
-          <figure class="c f1"><img src="assets/img/film-reeds.webp" alt="Reed island in morning mist" width="1400" height="586"></figure>
-          <figure class="c f2"><img src="assets/img/film-yard.webp" alt="A young woman and a tinsmith working in a courtyard" width="1400" height="586"></figure>
-          <figure class="c f3"><img src="assets/img/film-row.webp" alt="A row of tinsmiths seated against a wall" width="1400" height="586"></figure>
+          <figure class="c"><img src="assets/img/film-1-1.webp" alt="A boatman poling past a reed island in the morning mist" width="1400" height="586"></figure>
+          <figure class="c"><img src="assets/img/film-3-1.webp" alt="A line of porters with shoulder poles walking along the dyke at dawn" width="1400" height="586"></figure>
+          <figure class="c"><img src="assets/img/film-13-4.webp" alt="Qiaoyun carrying a shoulder pole, a red flower in her hair" width="1400" height="586"></figure>
+          <figure class="c"><img src="assets/img/film-6-5.webp" alt="A young man swimming underwater at night" width="1400" height="586"></figure>
         </div>
         <div class="film-copy">
-          <p class="lead" data-lines>An adaptation of Wang Zengqi's 1981 novella, made with image and video models: a realistic film look, sparse dialogue, and the original prose as voice-over.</p>
-          <p class="stack mono reveal">Adaptation · storyboard · look development · generation</p>
+          <p class="lead" data-lines>I'm adapting Wang Zengqi's 1981 short story into a short film with image and video models. The look is realistic, there's little dialogue, and the original text is read as voice-over. Stills from the storyboard.</p>
+          <p class="stack mono reveal">Adaptation · 87-shot storyboard · look development · generation</p>
         </div>
       </div>
     </section>
@@ -137,9 +146,9 @@
         <p class="pre mono" id="more-title">(More work)</p>
         <ul class="rows" id="rows">
           <li class="row" data-preview="0"><span class="row-name">Lumina</span><span class="row-what">Vocabulary &amp; IELTS practice app I built for myself</span><span class="row-tag mono">Web · Android</span></li>
-          <li class="row" data-preview="1"><span class="row-name">Conser-vision</span><span class="row-what">Wildlife image classification — augmentation &amp; ensembling</span><span class="row-tag mono">Deep learning · 2026</span></li>
-          <li class="row" data-preview="2"><span class="row-name">Yellow River</span><span class="row-what">Discharge modelling on monitoring data — provincial 3rd prize</span><span class="row-tag mono">CUMCM · Python</span></li>
-          <li class="row" data-preview="3"><span class="row-name">This site</span><span class="row-what">Split-screen scroll engine, written from scratch</span><span class="row-tag mono">HTML · CSS · JS</span></li>
+          <li class="row" data-preview="1"><span class="row-name">Conser-vision</span><span class="row-what">Wildlife photo classification. I did the data augmentation and model ensembling</span><span class="row-tag mono">Deep learning · 2026</span></li>
+          <li class="row" data-preview="2"><span class="row-name">Yellow River</span><span class="row-what">River discharge model on monitoring data. Provincial third prize</span><span class="row-tag mono">CUMCM · Python</span></li>
+          <li class="row" data-preview="3"><span class="row-name">This site</span><span class="row-what">The split-screen scrolling is hand-written, no framework</span><span class="row-tag mono">HTML · CSS · JS</span></li>
         </ul>
       </div>
     </section>
@@ -161,8 +170,8 @@
           <div class="cv-col">
             <h3 class="mono">Experience</h3>
             <ol>
-              <li><span class="cv-when mono">2027 →</span><b>Looking for an internship</b><span>Full-time, 4+ months, from mid–late January 2027 · AI applications, agents, full-stack &amp; backend</span></li>
-              <li><span class="cv-when mono">Mar — Jul 2025</span><b>Dongguan Yuhang Precision Machinery</b><span>CNC programming intern · generated machining programs from part drawings with CAM software</span></li>
+              <li><span class="cv-when mono">2026</span><b>Primoria, team capstone</b><span>Designed the AI tutor and built its core features: tool routing, retrieval over lecture files, lesson generation</span></li>
+              <li><span class="cv-when mono">Mar — Jul 2025</span><b>Dongguan Yuhang Precision Machinery</b><span>CNC programming intern · wrote machining programs from part drawings in CAM software</span></li>
             </ol>
           </div>
           <div class="cv-col">
@@ -206,6 +215,11 @@
     </section>
   </main>
   <div class="scroller" id="scroller" aria-hidden="true"></div>
+
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Primoria promo film" hidden>
+    <button class="player-close mono" type="button">Close ✕</button>
+    <video class="player-video" poster="assets/video/primoria-film.jpg" width="1920" height="1080" controls playsinline preload="none"></video>
+  </div>
 
   <div class="preview" id="preview" aria-hidden="true">
     <div class="preview-box"><div class="preview-strip">

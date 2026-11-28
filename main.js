@@ -44,15 +44,19 @@
       });
       const words = tokens.map((w) => {
         const s = document.createElement("span");
-        s.textContent = w;
+        const word = w.trimEnd();
+        s.textContent = word;
+        if (word.includes("-")) s.style.whiteSpace = "nowrap";
         el.append(s);
+        if (word !== w) el.append(w.slice(word.length));
+        s._token = w;
         return s;
       });
       const lines = [];
       let top = null;
       for (const w of words) {
         if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; }
-        lines.at(-1).push(w.textContent);
+        lines.at(-1).push(w._token);
       }
       el.textContent = "";
       lines.forEach((ws, i) => {
@@ -85,6 +89,14 @@
         copy.removeAttribute("id");
         for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
         for (const e of copy.querySelectorAll("a, button")) e.tabIndex = -1;
+        for (const v of copy.querySelectorAll("video")) {
+          const cv = document.createElement("canvas");
+          cv.className = "loop-snap";
+          cv.width = v.width;
+          cv.height = v.height;
+          cv.style.backgroundImage = `url("${v.poster}")`;
+          v.replaceWith(cv);
+        }
         half.append(copy);
         tear.append(half);
         p[side === "top" ? "_top" : "_bot"] = half;
@@ -99,6 +111,8 @@
       });
       p._strips = $$(".film-strip", p);
       p._marquees = $$(".marquee-track", p);
+      p._loop = p._inner.querySelector("video.loop");
+      p._snaps = $$(":scope > .tear canvas.loop-snap", p);
     }
   }
 
@@ -176,9 +190,28 @@
     }
 
     setActive(next && t > 0.5 ? i + 1 : i);
+    syncLoops();
     const edge = tearing ? (1 - e) * vh / 2 : vh;
     const theme = next && edge < bar.offsetHeight * 0.6 ? next.dataset.theme : p.dataset.theme;
     if (bar.dataset.theme !== theme) bar.dataset.theme = theme;
+  }
+
+  /* ---------- muted loops: play only while their panel is on screen ---------- */
+  let loopObserver = null;
+  function syncLoops() {
+    panels.forEach((p, k) => {
+      const v = p._loop;
+      if (!v) return;
+      if (Math.abs(k - active) <= 1 && v.preload !== "auto") v.preload = "auto";
+      const show = mode === "split" ? p.classList.contains("is-vis") && !p.classList.contains("tearing") : p._inView;
+      if (show && introDone && !reduce) {
+        if (v.paused) v.play().catch(() => {});
+      } else if (!v.paused || !p._snapped) {
+        if (v.readyState >= 2) for (const cv of p._snaps) cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+        p._snapped = v.readyState >= 2;
+        v.pause();
+      }
+    });
   }
 
   /* ---------- flow mode ---------- */
@@ -195,6 +228,12 @@
       for (const en of entries) if (en.isIntersecting && introDone) en.target.classList.add("is-in");
     }, { threshold: 0.2 });
     panels.forEach((p) => flowObserver.observe(p));
+    loopObserver?.disconnect();
+    loopObserver = new IntersectionObserver((entries) => {
+      for (const en of entries) en.target.closest(".panel")._inView = en.isIntersecting;
+      syncLoops();
+    }, { threshold: 0.15 });
+    for (const p of panels) if (p._loop) loopObserver.observe(p._loop);
   }
 
   function flowTheme() {
@@ -280,7 +319,33 @@
       lenis ? lenis.scrollTo(top, { duration: 1.4 }) : scrollTo({ top, behavior: "smooth" });
     }
   }
+  /* ---------- full film player ---------- */
+  const player = $("#player");
+  const film = player?.querySelector("video");
+  let lastFocus = null;
+  function openFilm(src) {
+    lastFocus = document.activeElement;
+    if (!film.getAttribute("src")) film.src = src;
+    player.hidden = false;
+    lenis?.stop();
+    requestAnimationFrame(() => player.classList.add("on"));
+    film.play().catch(() => {});
+    player.querySelector(".player-close").focus({ preventScroll: true });
+  }
+  function closeFilm() {
+    if (!player || player.hidden) return;
+    film.pause();
+    player.classList.remove("on");
+    lenis?.start();
+    setTimeout(() => { if (!player.classList.contains("on")) player.hidden = true; }, 400);
+    lastFocus?.focus?.({ preventScroll: true });
+  }
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeFilm(); });
+
   document.addEventListener("click", (ev) => {
+    const f = ev.target.closest("[data-film]");
+    if (f && player) { openFilm(f.dataset.film); return; }
+    if (player && (ev.target === player || ev.target.closest(".player-close"))) { closeFilm(); return; }
     const a = ev.target.closest("[data-goto]");
     if (!a) return;
     ev.preventDefault();
@@ -305,6 +370,7 @@
     measureMarquee();
     if (mode === "split") {
       flowObserver?.disconnect();
+      loopObserver?.disconnect();
       if (scrollY > starts.at(-1) + vh) scrollTo(0, starts.at(-1));
       render();
     } else {
@@ -389,6 +455,9 @@
   runIntro(() => {
     introDone = true;
     if (mode === "split") render();
-    else for (const p of panels) if (p.getBoundingClientRect().top < innerHeight * 0.8) p.classList.add("is-in");
+    else {
+      for (const p of panels) if (p.getBoundingClientRect().top < innerHeight * 0.8) p.classList.add("is-in");
+      syncLoops();
+    }
   });
 })();
