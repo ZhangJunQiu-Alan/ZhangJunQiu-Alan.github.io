@@ -76,11 +76,11 @@
           <p class="pre mono"><span>01 / 03</span> AI learning platform — Capstone — 2026</p>
           <h2 class="project-title" id="pri-title"><span class="hl"><span>Primoria</span></span></h2>
           <p class="badge mono reveal">★ HackaStone 2026 Grand Finalist · Amsterdam</p>
-          <p class="lead" data-lines>You ask a question, and Primoria works out the concepts behind it, skips the ones you already know and builds lessons for the rest. It was our team capstone. I led the architecture of the whole app and built its core features, including the AI tutor.</p>
+          <p class="lead" data-lines>It started on Brilliant, where I was relearning maths and physics. I liked learning by doing, but most courses were too easy for me, and nothing like it existed in China. So Primoria uses AI to build the whole path from what you already know: 0 to 1, or 0.2 to 1.</p>
           <ol class="points reveal">
-            <li>The tutor runs on LangGraph and decides which tool each request needs. Long jobs, like generating a whole course, run in the background with their state saved in PostgreSQL.</li>
-            <li>Uploaded lectures are searched with BM25 and pgvector together, so answers can point to the file and page they came from.</li>
-            <li>Lessons are built from 49 reusable components. The model only fills in their parameters, which are checked before anything renders.</li>
+            <li>Lessons are built from 49 pre-built components, so the model only fills in teaching parameters. Quality stays steady, and by my estimate a lesson costs about half as much to generate.</li>
+            <li>Concepts have prerequisites, and a model left to order them gets it wrong. Courses follow 31 reviewed knowledge graphs and skip what you already know.</li>
+            <li>It was our team capstone. I led the architecture and wrote about 90% of the code, including the LangGraph tutor and search over uploaded lectures that cites the file and page.</li>
           </ol>
           <div class="project-foot reveal">
             <p class="stack mono">TypeScript · Next.js · LangGraph · PostgreSQL · pgvector</p>
@@ -105,7 +105,7 @@
           <p class="pre mono"><span>02 / 03</span> Solo game, in development — Godot</p>
           <h2 class="project-title zh-title" id="game-title"><span class="hl"><span class="zh">诸界余烬</span></span><span class="sub mono">Embers of the Realms</span></h2>
           <p class="badge wip mono reveal">◐ Work in progress · not finished yet</p>
-          <p class="lead" data-lines>A Norse-myth action roguelite I'm making on my own in Godot. You fight room by room, take blessings from the gods and build around the gear you find.</p>
+          <p class="lead" data-lines>A Norse-myth action roguelite I'm making on my own in Godot, mostly to stretch myself into things my degree doesn't cover: game design, balancing, 3D art. You fight room by room, take blessings from the gods and build around the gear you find.</p>
           <ol class="points reveal">
             <li>I designed the gear system: affixes, set bonuses, and how gear plays off the gods' blessings and the combat numbers.</li>
             <li>I built the run itself: rooms, levelling up, blessings and fusion skills.</li>
@@ -136,7 +136,7 @@
           <figure class="c"><img src="assets/img/film-6-5.webp" alt="A young man swimming underwater at night" width="1400" height="586"></figure>
         </div>
         <div class="film-copy">
-          <p class="lead" data-lines>I'm adapting Wang Zengqi's 1981 short story into a short film with image and video models. The look is realistic, there's little dialogue, and the original text is read as voice-over. Stills from the storyboard.</p>
+          <p class="lead" data-lines>I'm adapting Wang Zengqi's 1981 short story into a short film with image and video models, because I love the story and want to see it made properly. The look is realistic, there's little dialogue, and the original text is read as voice-over. It's going slowly: I'd rather take the time than make it cheaply. Stills from the storyboard.</p>
           <div class="film-meta">
             <p class="badge wip mono reveal">◐ Work in progress · not finished yet</p>
             <p class="stack mono reveal">Adaptation · 87-shot storyboard · look development · generation</p>
@@ -174,7 +174,7 @@
           <div class="cv-col">
             <h3 class="mono">Experience</h3>
             <ol>
-              <li><span class="cv-when mono">2026</span><b>Primoria, team capstone</b><span>Led the architecture of the whole app and built its core features: AI tutor tool routing, retrieval over lecture files, lesson generation</span></li>
+              <li><span class="cv-when mono">2026</span><b>Primoria, team capstone</b><span>Led the architecture and wrote about 90% of the code: AI tutor tool routing, retrieval over lecture files, template-based lesson generation</span></li>
               <li><span class="cv-when mono">Mar — Jul 2025</span><b>Dongguan Yuhang Precision Machinery</b><span>CNC programming intern · wrote machining programs from part drawings in CAM software</span></li>
             </ol>
           </div>

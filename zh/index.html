@@ -77,11 +77,11 @@
           <p class="pre mono"><span>01 / 03</span> AI 学习平台 — 本科毕业项目 — 2026</p>
           <h2 class="project-title" id="pri-title"><span class="hl"><span>Primoria</span></span></h2>
           <p class="badge mono reveal">★ HackaStone 2026 全球总决赛入围 · 阿姆斯特丹</p>
-          <p class="lead" data-lines>你提一个问题，Primoria 会找出它背后涉及的概念，跳过你已经会的，把剩下的做成课。这是我们团队的毕业项目，我主导了整个应用的架构设计，并开发了 AI 导师等核心功能。</p>
+          <p class="lead" data-lines>起点是 Brilliant，我用它补数学和物理，喜欢边动手边学，但大部分课程对我太简单，国内也没有同类产品。所以 Primoria 用 AI 从你会的地方开始，排出一整条学习路径：从 0 到 1，或从 0.2 到 1。</p>
           <ol class="points reveal">
-            <li>导师基于 LangGraph，按请求判断该用哪个工具。生成整门课这类耗时任务放到后台跑，运行状态存在 PostgreSQL。</li>
-            <li>上传的课件用 BM25 和 pgvector 一起检索，回答时能注明出自哪个文件、第几页。</li>
-            <li>课程由 49 个可复用的教学组件拼成。模型只填组件参数，校验通过才渲染。</li>
+            <li>课程由 49 个预先做好的交互组件拼成，模型只填教学参数。质量更稳，我估算一节课的生成成本能省一半左右。</li>
+            <li>知识点之间有先修关系，交给模型自由排容易乱。课程按 31 张审核过的知识图谱排序，并跳过你已经会的。</li>
+            <li>这是我们团队的毕业项目。我主导了整体架构，写了现有代码的九成左右，包括 LangGraph 导师和能注明文件、页码的课件检索。</li>
           </ol>
           <div class="project-foot reveal">
             <p class="stack mono">TypeScript · Next.js · LangGraph · PostgreSQL · pgvector</p>
@@ -106,7 +106,7 @@
           <p class="pre mono"><span>02 / 03</span> 独立开发中的游戏 — Godot</p>
           <h2 class="project-title zh-title" id="game-title"><span class="hl"><span class="zh">诸界余烬</span></span><span class="sub mono">Embers of the Realms</span></h2>
           <p class="badge wip mono reveal">◐ 制作中 · 还不是成品</p>
-          <p class="lead" data-lines>我一个人用 Godot 做的北欧神话动作 Roguelite。一间一间房打过去，向诸神拿祝福，再围绕捡到的装备搭配打法。</p>
+          <p class="lead" data-lines>我一个人用 Godot 做的北欧神话动作 Roguelite，主要是为了锻炼自己，多碰专业课以外的东西：游戏设计、数值、3D 美术。一间一间房打过去，向诸神拿祝福，再围绕捡到的装备搭配打法。</p>
           <ol class="points reveal">
             <li>装备系统是我设计的：词条、套装效果，以及装备和神明祝福、战斗数值之间怎么互相影响。</li>
             <li>单局流程也是我搭的：房间推进、升级、神明祝福和融合技能。</li>
@@ -137,7 +137,7 @@
           <figure class="c"><img src="../assets/img/film-6-5.webp" alt="夜里，年轻人潜在水下游" width="1400" height="586"></figure>
         </div>
         <div class="film-copy">
-          <p class="lead" data-lines>把汪曾祺 1981 年的同名小说改编成短片，用图像和视频模型来拍。画面走写实路线，对白很少，用原文做旁白。图为分镜首帧。</p>
+          <p class="lead" data-lines>把汪曾祺 1981 年的同名小说改编成短片，用图像和视频模型来拍。起因是兴趣，也是因为很喜欢这个故事，想把它真正拍出来。画面走写实路线，对白很少，用原文做旁白。进度不快，因为不想拍得粗糙。图为分镜首帧。</p>
           <div class="film-meta">
             <p class="badge wip mono reveal">◐ 制作中 · 还不是成品</p>
             <p class="stack mono reveal">改编 · 87 镜分镜 · 视觉定调 · 生成</p>
@@ -175,7 +175,7 @@
           <div class="cv-col">
             <h3 class="mono">经历</h3>
             <ol>
-              <li><span class="cv-when mono">2026</span><b>Primoria 团队毕业项目</b><span>主导整个应用的架构设计，开发 AI 导师等核心功能：工具调用、课件检索、课程生成</span></li>
+              <li><span class="cv-when mono">2026</span><b>Primoria 团队毕业项目</b><span>主导整体架构，写了现有代码的九成左右：工具调用、课件检索、基于模板的课程生成</span></li>
               <li><span class="cv-when mono">2025.03 — 2025.07</span><b>东莞市宇航精密机械有限公司</b><span>数控加工实习生（CNC 编程）· 用 CAM 软件按零件图纸编加工程序，导入机床</span></li>
             </ol>
           </div>
