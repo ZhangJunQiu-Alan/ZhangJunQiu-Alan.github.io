@@ -59,16 +59,23 @@
         lines.at(-1).push(w._token);
       }
       el.textContent = "";
-      lines.forEach((ws, i) => {
+      const cs = getComputedStyle(el);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      for (let i = 0; i < lines.length; i++) {
         const line = document.createElement("span");
         line.className = "line";
         const inner = document.createElement("span");
         inner.className = "line-in";
         inner.style.setProperty("--i", i);
-        inner.textContent = ws.join("").trimEnd();
+        inner.textContent = lines[i].join("").trimEnd();
         line.append(inner);
         el.append(line);
-      });
+        // per-token measurement can be a sub-pixel off from the joined text; push overflow down
+        while (lines[i].length > 1 && inner.offsetHeight > lh * 1.5) {
+          (lines[i + 1] ??= []).unshift(lines[i].pop());
+          inner.textContent = lines[i].join("").trimEnd();
+        }
+      }
     }
   }
 
@@ -379,14 +386,16 @@
     }
   }
 
+  function rebuild() {
+    const atPanel = active;
+    build();
+    if (mode === "split" && atPanel >= 0) scrollTo(0, starts[atPanel]);
+  }
+
   let resizeTimer = 0;
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const atPanel = active;
-      build();
-      if (mode === "split" && atPanel >= 0) scrollTo(0, starts[atPanel]);
-    }, 160);
+    resizeTimer = setTimeout(rebuild, 160);
   });
 
   function onScroll(y, dir, vel) {
@@ -430,6 +439,8 @@
 
   /* ---------- start ---------- */
   build();
+  // lines were measured with fallback fonts if webfonts were still loading
+  if (document.fonts.status !== "loaded") document.fonts.ready.then(rebuild);
   setupMagnets();
   setupPreview();
 
